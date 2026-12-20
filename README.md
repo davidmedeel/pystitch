@@ -1,5 +1,7 @@
 NOTE: This is an updated fork of the original https://github.com/EmbroidePy/pyembroidery.
 
+> **Fork notice (`davidmedeel/pystitch`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and perceptual `CIEDE2000` color matching to the fixed 29-color HUS palette. Proposed upstream in [inkstitch/pystitch#147](https://github.com/inkstitch/pystitch/pull/147).
+
 # Pystitch
 
 Python library for the reading and writing of embroidery files.
@@ -7,9 +9,19 @@ Python library for the reading and writing of embroidery files.
 Compatible with Python >=3.9
 
 
-To install:
+To install this fork (with `.HUS` writing support):
 ```bash
-pip install pystitch
+pip install git+https://github.com/davidmedeel/pystitch.git
+```
+
+*(The official PyPI package `pip install pystitch` does not include `.HUS` writing until PR #147 is merged.)*
+
+Quick example (convert any supported format to `.hus`):
+```python
+import pystitch
+
+pattern = pystitch.read("design.pes")
+pystitch.write(pattern, "design.hus")
 ```
 
 Any suggestions or comments please raise an issue on the github.
@@ -26,8 +38,8 @@ pystitch must to be small enough to be finished in short order and big enough to
 * pystitch must fully support commands: STITCH, JUMP, TRIM, STOP, END, COLOR_CHANGE, NEEDLE_SET, SEQUIN_MODE and SEQUIN_EJECT.
 
 Pystitch fully meets and exceeds all of these requirements.
-* It writes 10 embroidery formats including the mandated ones. 20 different format in total.
-* It reads 40 embroidery formats including the mandated ones. 46 different formats in total.
+* It writes 12 embroidery formats including the mandated ones (including `.hus`). 23 different formats in total.
+* It reads 41 embroidery formats including the mandated ones. 50 different formats in total.
 * It supports all the core commands where that format can use said command as well as FAST and SLOW for .u01.
 * SEQUINS work in all supported formats (.dst) that are known to support sequins. Further it supports SEQUIN to JUMP operations on the other formats.
 

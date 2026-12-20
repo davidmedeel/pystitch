@@ -1,6 +1,6 @@
 NOTE: This is an updated fork of the original https://github.com/EmbroidePy/pyembroidery.
 
-> **Fork notice (`davidmedeel/pystitch`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and perceptual `CIEDE2000` color matching to the fixed 29-color HUS palette. Proposed upstream in [inkstitch/pystitch#147](https://github.com/inkstitch/pystitch/pull/147).
+> **Fork notice (`davidmedeel/pystitch`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and fixes `.SEW` writing (`SewWriter`, exporting `write_sew`), using perceptual `CIEDE2000` color matching for both fixed palettes. Both writers are tested in Wilcom EmbroideryStudio. Proposed `.HUS` support upstream in [inkstitch/pystitch#147](https://github.com/inkstitch/pystitch/pull/147).
 
 # Pystitch
 
@@ -9,19 +9,20 @@ Python library for the reading and writing of embroidery files.
 Compatible with Python >=3.9
 
 
-To install this fork (with `.HUS` writing support):
+To install this fork (with `.HUS` and fixed `.SEW` writing support):
 ```bash
 pip install git+https://github.com/davidmedeel/pystitch.git
 ```
 
-*(The official PyPI package `pip install pystitch` does not include `.HUS` writing until PR #147 is merged.)*
+*(The official PyPI package `pip install pystitch` does not include `.HUS` writing or the `.SEW` fixes.)*
 
-Quick example (convert any supported format to `.hus`):
+Quick example (convert any supported format to `.hus` or `.sew`):
 ```python
 import pystitch
 
 pattern = pystitch.read("design.pes")
 pystitch.write(pattern, "design.hus")
+pystitch.write(pattern, "design.sew")  # up to 12 colors
 ```
 
 Any suggestions or comments please raise an issue on the github.
@@ -246,6 +247,9 @@ The Gcode is intended for a number of hobbyist projects that use a gcode control
 
 #### Reading and Writing HUS:
 The HUS format requires an obscure and defunct form of compression. The EmbCompress module performs both decompression and canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) in pure Python, with no compiled dependencies or DLLs. `HusWriter` supports writing `.hus` files with stitches, jumps, trims (encoded as jump), color changes, and multi-block compression. Because the HUS format only supports a fixed 29-color palette (without cyan or turquoise shades), `HusWriter` maps thread colors to the nearest HUS color using perceptual `CIEDE2000` color difference; do not treat a `.hus` file as the source of truth for exact original colors when another format is available.
+
+#### Writing SEW:
+`SewWriter` writes legacy Janome `.sew` files (up to 12 colors) with exact per-block 16-bit word counts at `0x32`, header flags at `0x1A`, `MAX_STITCH_DISTANCE`/`MAX_JUMP_DISTANCE = 127` encoding, preserved jump/color-change offsets, and perceptual `CIEDE2000` color matching against `EmbThreadSew` (indices `1..78`, skipping `0 = Unknown`).
 
 ### IO
 Starting in version 1.5.0, we no longer silently pass errors. Explicit IOErrors are raised if the writer is not supported, does not exist, or reading a file that does not exist.

@@ -852,6 +852,11 @@ def write_hus(pattern, stream, settings=None):
     """Writes fileobject as HUS file"""
     EmbPattern.write_embroidery(HusWriter, pattern, stream, settings)
 
+
+def write_sew(pattern, stream, settings=None):
+    """Writes fileobject as SEW file"""
+    EmbPattern.write_embroidery(SewWriter, pattern, stream, settings)
+
 def write_u01(pattern, stream, settings=None):
     """Writes fileobject as U01 file"""
     EmbPattern.write_embroidery(U01Writer, pattern, stream, settings)

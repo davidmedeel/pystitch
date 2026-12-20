@@ -39,7 +39,7 @@ pystitch must to be small enough to be finished in short order and big enough to
 * pystitch must fully support commands: STITCH, JUMP, TRIM, STOP, END, COLOR_CHANGE, NEEDLE_SET, SEQUIN_MODE and SEQUIN_EJECT.
 
 Pystitch fully meets and exceeds all of these requirements.
-* It writes 12 embroidery formats including the mandated ones (including `.hus`). 23 different formats in total.
+* It writes 12 embroidery formats including the mandated ones (including `.hus` and `.sew`). 23 different formats in total.
 * It reads 41 embroidery formats including the mandated ones. 50 different formats in total.
 * It supports all the core commands where that format can use said command as well as FAST and SLOW for .u01.
 * SEQUINS work in all supported formats (.dst) that are known to support sequins. Further it supports SEQUIN to JUMP operations on the other formats.
@@ -278,6 +278,8 @@ pattern = pystitch.read_pes(file)
 pattern = pystitch.read_exp(file)
 pattern = pystitch.read_vp3(file)
 pattern = pystitch.read_jef(file)
+pattern = pystitch.read_hus(file)
+pattern = pystitch.read_sew(file)
 pattern = pystitch.read_xxx(file)
 pattern = pystitch.read_csv(file)
 pattern = pystitch.read_gcode(file)
@@ -317,6 +319,8 @@ pystitch.write_pes(pattern, file)
 pystitch.write_exp(pattern, file)
 pystitch.write_vp3(pattern, file)
 pystitch.write_jef(pattern, file)
+pystitch.write_hus(pattern, file)
+pystitch.write_sew(pattern, file)
 pystitch.write_u01(pattern, file)
 pystitch.write_svg(pattern, file)
 pystitch.write_csv(pattern, file)

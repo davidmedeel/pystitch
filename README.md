@@ -1,6 +1,6 @@
 NOTE: This is an updated fork of the original https://github.com/EmbroidePy/pyembroidery.
 
-> **Fork notice (`davidmedeel/pystitch`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and fixes `.SEW` writing (`SewWriter`, exporting `write_sew`), using perceptual `CIEDE2000` color matching for both fixed palettes. Both writers are tested in Wilcom EmbroideryStudio. Proposed `.HUS` support upstream in [inkstitch/pystitch#147](https://github.com/inkstitch/pystitch/pull/147).
+> **Fork notice (`davidmedeel/pystitch`):** This fork adds full `.HUS` writing support (`HusWriter`) with pure-Python canonical Huffman compression (`END` token `510`, magic `0x00C8FC5D`) and fixes `.SEW` writing (`SewWriter`, exporting `write_sew`), using perceptual `CIEDE2000` color matching for both fixed palettes. Both writers are tested in Wilcom EmbroideryStudio. Proposed upstream in [inkstitch/pystitch#147](https://github.com/inkstitch/pystitch/pull/147) (`.HUS`) and [inkstitch/pystitch#148](https://github.com/inkstitch/pystitch/pull/148) (`.SEW`).
 
 # Pystitch
 
@@ -35,7 +35,7 @@ It should be complex enough to go very easily from points to stitches, fine grai
 ## Mandate
 pystitch must to be small enough to be finished in short order and big enough to pack a punch.
 
-* pystitch must read and write: PES, DST, EXP, JEF, VP3.
+* pystitch must read and write: PES, DST, EXP, JEF, VP3, HUS, SEW.
 * pystitch must fully support commands: STITCH, JUMP, TRIM, STOP, END, COLOR_CHANGE, NEEDLE_SET, SEQUIN_MODE and SEQUIN_EJECT.
 
 Pystitch fully meets and exceeds all of these requirements.
